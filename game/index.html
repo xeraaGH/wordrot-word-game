@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDROT — letters that rot</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>WORDROT</h1>
+      <p class="tagline">Letters rot. Spend them before they crumble.</p>
+    </div>
+    <div class="top-stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="score">0</span></div>
+      <div class="stat"><span class="stat-label">WORDS LEFT</span><span class="stat-value" id="words-left">12</span></div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-col">
+      <div id="wordbar">
+        <div id="current-word" aria-live="polite"><span class="word-empty">Tap letters to spell a word…</span></div>
+        <button id="submit-btn" type="button">SUBMIT ↵</button>
+        <button id="clear-btn" type="button">CLEAR</button>
+      </div>
+      <div id="board" role="grid" aria-label="Letter board"></div>
+      <div id="message" aria-live="polite">Welcome to WORDROT — every word you play ages the whole board.</div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Spell a word</b> of 3+ letters from touching tiles — click them, or just type.</li>
+          <li><b>Submit it.</b> Every letter you use is spent and new letters drop in.</li>
+          <li><b>THE ROT:</b> after every word, <i>every</i> letter on the board ages one step: fresh → faded → rotten. Rotten letters crumble away at the end of the turn.</li>
+          <li><b>Gamble:</b> a rotten letter played before it crumbles scores <b>TRIPLE</b> points.</li>
+          <li><b>ECHO:</b> start your next word with the last letter of your last word for <b>+25%</b>.</li>
+          <li>One round is <b>12 words</b>. Then your rank is revealed.</li>
+        </ol>
+      </section>
+
+      <section class="panel" id="legend">
+        <h2>TILE AGE</h2>
+        <ul class="legend-list">
+          <li><span class="swatch age0"></span> FRESH — full value, just dropped in</li>
+          <li><span class="swatch age1"></span> FADED — one turn old, crumbling soon</li>
+          <li><span class="swatch age2"></span> ROTTEN — worth ×3, crumbles this turn</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="found-panel">
+        <h2>WORDS FOUND <span id="found-count">0 / 12</span></h2>
+        <ul id="found-list"><li class="found-empty">No words yet — the board is rotting…</li></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="foot">WORDROT — an original word game. No network, no install. Keyboard: type letters, Enter submits, Backspace undoes, Esc clears.</footer>
+</div>
+
+<div id="start-screen" class="overlay">
+  <div class="overlay-card">
+    <h1 class="overlay-title">WORDROT</h1>
+    <p class="overlay-tag">Letters rot. Spend them before they crumble.</p>
+    <div class="overlay-rules">
+      <p><b>Spell words</b> of 3+ letters from touching tiles. Click them or type.</p>
+      <p><b>THE ROT:</b> after every word, <i>every</i> letter ages — fresh → faded → rotten — and rotten letters crumble away.</p>
+      <p><b>THE GAMBLE:</b> a rotten letter played before it crumbles scores <b>×3 points</b>. Risk it or lose it.</p>
+      <p><b>ECHO +25%:</b> start a word with the last letter of your previous word.</p>
+      <p>One round is <b>12 words</b>. How high can you rot?</p>
+    </div>
+    <button id="start-btn" type="button">▶&nbsp; START ROUND</button>
+    <p class="overlay-controls">Mouse: click tiles · Keyboard: type letters, Enter to submit, Backspace to undo, Esc to clear</p>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay hidden">
+  <div class="overlay-card">
+    <h1 class="overlay-title">ROUND OVER</h1>
+    <p class="overlay-tag" id="end-rank">ROT MASTER</p>
+    <div class="results">
+      <div class="result-row"><span>FINAL SCORE</span><b id="end-score">0</b></div>
+      <div class="result-row"><span>WORDS FOUND</span><b id="end-words">0 / 12</b></div>
+      <div class="result-row"><span>BEST WORD</span><b id="end-best">—</b></div>
+      <div class="result-row"><span>ROTTEN LETTERS SPENT</span><b id="end-rotten">0</b></div>
+      <div class="result-row"><span>ECHO BONUSES</span><b id="end-echo">0</b></div>
+    </div>
+    <ul id="end-list" class="end-words"></ul>
+    <button id="again-btn" type="button">↻&nbsp; PLAY AGAIN</button>
+    <p class="overlay-controls">Fresh board, fresh rot. Same 12 words.</p>
+  </div>
+</div>
+
+<div id="popup" aria-hidden="true"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
